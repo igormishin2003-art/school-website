@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Современная школа - Главная страница</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0EA5E9;
+            --primary-orange: #F97316;
+            --primary-purple: #8B5CF6;
+            --dark-blue: #0369A1;
+            --light-gray: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #fff;
+            display: flex;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .logo-text span {
+            color: var(--primary-blue);
+        }
+
+        /* Navigation */
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+
+        .nav-section {
+            margin-bottom: 10px;
+        }
+
+        .nav-section-title {
+            padding: 12px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-section-title:hover {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .nav-section-title.active {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .nav-section-title::after {
+            content: '▾';
+            transition: transform 0.3s ease;
+        }
+
+        .nav-section-title.active::after {
+            transform: rotate(180deg);
+        }
+
+        .nav-submenu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        .nav-submenu.active {
+            max-height: 1000px;
+        }
+
+        .nav-submenu a {
+            display: block;
+            padding: 12px 20px 12px 40px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-submenu a:hover {
+            background-color: #f1f5f9;
+            color: var(--primary-blue);
+            border-left-color: var(--primary-blue);
+        }
+
+        .nav-submenu a.active {
+            background-color: #f1f5f9;
+            color: var(--primary-blue);
+            border-left-color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 L1000,0 L1000,100 L0,100 Z" fill="white" opacity="0.1"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-blue);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-orange));
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .icon-blue {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+        }
+
+        .icon-orange {
+            background: linear-gradient(135deg, var(--primary-orange), #EA580C);
+        }
+
+        .icon-purple {
+            background: linear-gradient(135deg, var(--primary-purple), #7C3AED);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            padding: 80px 0;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 15px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-blue);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img {
+            height: 200px;
+            background-color: #e2e8f0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .card-date {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .card-link:hover {
+            color: var(--dark-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-blue);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #CBD5E1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 998;
+            }
+            
+            .overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+                text-align: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .features, .tabs-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">Ш</div>
+            <div class="logo-text">Современная <span>Школа</span></div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title active">Главная</div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Обучение</div>
+                <div class="nav-submenu active">
+                    <a href="#">Профильные классы</a>
+                    <a href="#">Начальная школа</a>
+                    <a href="#">Профилактика</a>
+                    <a href="#">Всероссийские проверочные работы</a>
+                    <a href="#">Функциональная грамотность</a>
+                    <a href="#">Год физики и астрономии</a>
+                    <a href="#">Год химии и биологии</a>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Деятельность</div>
+                <div class="nav-submenu">
+                    <a href="#">Инновационная деятельность</a>
+                    <a href="#">Воспитательная работа</a>
+                    <a href="#">Школа безопасности</a>
+                    <a href="#">Социально-психологическая служба</a>
+                    <a href="#">Цифровая образовательная среда</a>
+                    <a href="#">FOOD</a>
+                    <a href="#">Школьный спортивный клуб</a>
+                    <a href="#">Школьный театр</a>
+                    <a href="#">Школьный музей</a>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Информация</div>
+                <div class="nav-submenu">
+                    <a href="#">Сведения об образовательной организации</a>
+                    <a href="#">Информационная безопасность</a>
+                    <a href="#">Наставничество педагогических работников</a>
+                    <a href="#">Родителям и ученикам</a>
+                    <a href="#">Уголок будущего первоклассника</a>
+                    <a href="#">Информация о школе</a>
+                    <a href="#">Архив новостей</a>
+                    <a href="#">Профориентационный минимум</a>
+                    <a href="#">Противодействие коррупции</a>
+                    <a href="#">Лагерь "Молодая гвардия"</a>
+                    <a href="#">Сообщи, где торгуют смертью</a>
+                </div>
+            </div>
+            
+            <div class="nav-section">
+                <div class="nav-section-title">Обратная связь</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <button class="mobile-menu-btn">☰</button>
+                <div></div> <!-- Empty div for spacing -->
+            </div>
+        </header>
+
+        <!-- Overlay for mobile menu -->
+        <div class="overlay"></div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Современная школа - территория возможностей</h1>
+                <p>Мы создаем условия для всестороннего развития личности, где каждый ученик может раскрыть свой потенциал и достичь успеха в современном мире.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Узнать больше</a>
+                    <a href="#" class="btn btn-secondary">Записаться на экскурсию</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Наши преимущества</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon icon-blue">
+                            <i>📚</i>
+                        </div>
+                        <h3>Качественное образование</h3>
+                        <p>Современные образовательные программы, соответствующие федеральным стандартам и требованиям времени.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon icon-orange">
+                            <i>🔬</i>
+                        </div>
+                        <h3>Инновационные технологии</h3>
+                        <p>Использование передовых технологий в обучении, цифровая образовательная среда и современное оборудование.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon icon-purple">
+                            <i>👥</i>
+                        </div>
+                        <h3>Развитие личности</h3>
+                        <p>Комплексный подход к воспитанию, развитие творческих способностей и социальной активности учащихся.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs Section -->
+        <section class="tabs-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Новости и события</h2>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="news">Новости</button>
+                    <button class="tab-btn" data-tab="documents">Документы</button>
+                    <button class="tab-btn" data-tab="gallery">Галерея</button>
+                </div>
+                
+                <div class="tab-content active" id="news">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-img" style="background-color: #E0F2FE;"></div>
+                            <div class="card-content">
+                                <div class="card-date">15 октября 2023</div>
+                                <h3>Открытие школьного театра</h3>
+                                <p>В нашей школе состоялось торжественное открытие нового школьного театра с современным оборудованием.</p>
+                                <a href="#" class="card-link">Подробнее →</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-color: #FEF3C7;"></div>
+                            <div class="card-content">
+                                <div class="card-date">10 октября 2023</div>
+                                <h3>Научная конференция</h3>
+                                <p>Ученики нашей школы заняли призовые места на городской научной конференции молодых исследователей.</p>
+                                <a href="#" class="card-link">Подробнее →</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-color: #E0E7FF;"></div>
+                            <div class="card-content">
+                                <div class="card-date">5 октября 2023</div>
+                                <h3>День учителя</h3>
+                                <p>В школе прошли праздничные мероприятия, посвященные Дню учителя. Ученики подготовили концерт.</p>
+                                <a href="#" class="card-link">Подробнее →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="documents">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Устав образовательной организации</h3>
+                                <p>Основной документ, определяющий порядок работы и функционирования школы.</p>
+                                <a href="#" class="card-link">Скачать документ →</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Образовательная программа</h3>
+                                <p>Программа, определяющая содержание образования и организацию образовательной деятельности.</p>
+                                <a href="#" class="card-link">Скачать документ →</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-content">
+                                <h3>Правила внутреннего распорядка</h3>
+                                <p>Документ, регламентирующий организацию учебного процесса и поведение учащихся.</p>
+                                <a href="#" class="card-link">Скачать документ →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="gallery">
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-img" style="background-color: #D1FAE5;"></div>
+                            <div class="card-content">
+                                <h3>Школьные мероприятия</h3>
+                                <p>Фотографии с праздников, конкурсов и других мероприятий, проводимых в школе.</p>
+                                <a href="#" class="card-link">Посмотреть галерею →</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-color: #FCE7F3;"></div>
+                            <div class="card-content">
+                                <h3>Учебный процесс</h3>
+                                <p>Фотографии с уроков, лабораторных работ и других учебных мероприятий.</p>
+                                <a href="#" class="card-link">Посмотреть галерею →</a>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-img" style="background-color: #FEF7CD;"></div>
+                            <div class="card-content">
+                                <h3>Школьная жизнь</h3>
+                                <p>Повседневная жизнь школы: перемены, кружки, спортивные секции.</p>
+                                <a href="#" class="card-link">Посмотреть галерею →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>Контакты</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Адрес: ул. Школьная, д. 1</a></li>
+                            <li><a href="#">Телефон: +7 (XXX) XXX-XX-XX</a></li>
+                            <li><a href="#">Email: info@school.ru</a></li>
+                            <li><a href="#">Режим работы: Пн-Пт 8:00-18:00</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Быстрые ссылки</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Главная</a></li>
+                            <li><a href="#">Новости</a></li>
+                            <li><a href="#">Документы</a></li>
+                            <li><a href="#">Галерея</a></li>
+                            <li><a href="#">Обратная связь</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Образование</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Профильные классы</a></li>
+                            <li><a href="#">Начальная школа</a></li>
+                            <li><a href="#">Воспитательная работа</a></li>
+                            <li><a href="#">Дополнительное образование</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Социальные сети</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">ВКонтакте</a></li>
+                            <li><a href="#">Телеграм</a></li>
+                            <li><a href="#">YouTube</a></li>
+                            <li><a href="#">Одноклассники</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2023 Современная школа. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const sidebar = document.querySelector('.sidebar');
+        const overlay = document.querySelector('.overlay');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Navigation Section Toggle
+        const navSectionTitles = document.querySelectorAll('.nav-section-title');
+        
+        navSectionTitles.forEach(title => {
+            title.addEventListener('click', () => {
+                // If this section is already active, close it
+                if (title.classList.contains('active')) {
+                    title.classList.remove('active');
+                    title.nextElementSibling.classList.remove('active');
+                } else {
+                    // Close all other sections
+                    navSectionTitles.forEach(t => {
+                        t.classList.remove('active');
+                        if (t.nextElementSibling) {
+                            t.nextElementSibling.classList.remove('active');
+                        }
+                    });
+                    
+                    // Open this section
+                    title.classList.add('active');
+                    if (title.nextElementSibling) {
+                        title.nextElementSibling.classList.add('active');
+                    }
+                }
+            });
+        });
+        
+        // Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+        
+        // Observe cards in tabs
+        document.querySelectorAll('.card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
